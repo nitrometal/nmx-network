@@ -2,12 +2,41 @@ let currentSession = null;
 let serversList = [];
 
 document.addEventListener('DOMContentLoaded', () => {
+    const logoEl = document.getElementById('logo');
+    if (logoEl) {
+        const logoCandidates = ['logo.png', 'logo.webp', 'logo.jpg', 'logo.jpeg', 'logo.svg'];
+        let logoIndex = 0;
+
+        const tryNextLogo = () => {
+            logoIndex += 1;
+            if (logoIndex < logoCandidates.length) {
+                logoEl.src = logoCandidates[logoIndex];
+            } else {
+                logoEl.style.display = 'none';
+            }
+        };
+
+        logoEl.addEventListener('error', tryNextLogo);
+
+        if (logoEl.complete && logoEl.naturalWidth === 0) {
+            tryNextLogo();
+        }
+    }
+
     const telegramBtn = document.getElementById('telegramButton');
     if (telegramBtn) {
         telegramBtn.onclick = function() {
             window.location.href = 'https://t.me/nmx_network';
         };
     }
+
+    document.querySelectorAll('input[name="wgPort"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            if (!document.getElementById('step3').classList.contains('hidden')) {
+                refreshConfigPreview();
+            }
+        });
+    });
 
     checkCachedSession();
 });
@@ -155,6 +184,8 @@ async function getOrGeneratePrivateKey() {
 }
 
 function buildAllConfigsJson(wgPrivKeyBase64) {
+    const selectedPort = document.querySelector('input[name="wgPort"]:checked')?.value || '51820';
+
     const sortedServers = [...serversList].sort((a, b) => {
         const countryA = (a.exitCountry || '').toLowerCase();
         const countryB = (b.exitCountry || '').toLowerCase();
@@ -166,12 +197,22 @@ function buildAllConfigsJson(wgPrivKeyBase64) {
         .filter(srv => srv.entryIp && srv.publicKey)
         .map(srv => ({
             country: (srv.exitCountry || 'unknown').toLowerCase(),
-            endpoint: `${srv.entryIp}:51820`,
+            endpoint: `${srv.entryIp}:${selectedPort}`,
             peer: srv.publicKey,
             priv: wgPrivKeyBase64
         }));
 
     return JSON.stringify(configs, null, 2);
+}
+
+async function refreshConfigPreview() {
+    if (!serversList.length) return;
+    try {
+        const wgPrivKeyBase64 = await getOrGeneratePrivateKey();
+        document.getElementById('wgConfigText').value = buildAllConfigsJson(wgPrivKeyBase64);
+    } catch (error) {
+        showAlert(error.message, true);
+    }
 }
 
 async function generateConfig() {
@@ -214,12 +255,9 @@ async function downloadAllZip() {
     btn.textContent = 'Creating ZIP...';
 
     try {
-        let jsonText = document.getElementById('wgConfigText').value;
-        if (!jsonText) {
-            const privKey = await getOrGeneratePrivateKey();
-            jsonText = buildAllConfigsJson(privKey);
-            document.getElementById('wgConfigText').value = jsonText;
-        }
+        const privKey = await getOrGeneratePrivateKey();
+        const jsonText = buildAllConfigsJson(privKey);
+        document.getElementById('wgConfigText').value = jsonText;
         await downloadZipFromJson(jsonText);
     } catch (error) {
         showAlert('Archive error: ' + error.message, true);
