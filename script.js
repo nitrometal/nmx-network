@@ -217,7 +217,7 @@ async function refreshConfigPreview() {
 
 async function generateConfig() {
     const btn = document.getElementById('btnGenerate');
-    btn.textContent = 'Generating...';
+    btn.textContent = 'Loading...';
     btn.disabled = true;
 
     try {
@@ -231,12 +231,11 @@ async function generateConfig() {
         document.getElementById('wgConfigText').value = jsonOutput;
         document.getElementById('step3').classList.remove('hidden');
 
-        await downloadZipFromJson(jsonOutput);
-        showAlert('NMX Network.zip generated and downloaded');
+        showAlert('Servers loaded');
     } catch (error) {
         showAlert(error.message, true);
     } finally {
-        btn.textContent = 'Generate Servers';
+        btn.textContent = 'Load Servers';
         btn.disabled = false;
     }
 }
