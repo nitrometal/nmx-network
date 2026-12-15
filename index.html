@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMX Network</title>
+    <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tweetnacl-util@0.15.1/nacl-util.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="proton.svg" type="image/x-icon">
+</head>
+<body>
+    <div id="maindiv">
+        <img id="logo" src="logo.svg" alt="NMX Network" onerror="this.style.display='none'">
+
+        <div id="alertBox" class="alert-box hidden"></div>
+
+        <div id="step1">
+            <button id="btnConnect" class="capsule-btn primary-btn" onclick="connectProxy()">
+                Connect to the NMX Network
+            </button>
+
+            <div id="sessionContainer" class="hidden">
+                <button id="btnDisconnect" class="capsule-btn disconnect-btn" onclick="clearSession()">
+                    Disconnect
+                </button>
+            </div>
+        </div>
+
+        <div id="step2" class="hidden">
+            <button id="btnGenerate" class="capsule-btn primary-btn" onclick="generateConfig()">
+                Generate Servers
+            </button>
+        </div>
+
+        <div id="step3" class="hidden">
+            <textarea id="wgConfigText" rows="12" class="config-output" readonly></textarea>
+            <button id="btnDwnlAll" class="capsule-btn primary-btn" onclick="downloadAllZip()">
+                Download NMX Network.zip
+            </button>
+        </div>
+    </div>
+
+    <div class="footer-actions">
+        <button id="telegramButton" class="capsule-btn telegram-btn">
+            Join Telegram Community
+        </button>
+    </div>
+</body>
+</html>
