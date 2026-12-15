@@ -12,41 +12,60 @@
     <link rel="icon" href="proton.svg" type="image/x-icon">
 </head>
 <body>
-    <div id="maindiv">
-        <img id="logo" src="logo.svg" alt="NMX Network" onerror="this.style.display='none'">
+    <div class="page-wrapper">
+        <img id="logo" src="logo.png" alt="NMX Network">
 
-        <div id="alertBox" class="alert-box hidden"></div>
+        <div id="maindiv">
+            <div id="alertBox" class="alert-box hidden"></div>
 
-        <div id="step1">
-            <button id="btnConnect" class="capsule-btn primary-btn" onclick="connectProxy()">
-                Connect to the NMX Network
-            </button>
+            <div id="step1">
+                <button id="btnConnect" class="capsule-btn primary-btn" onclick="connectProxy()">
+                    Connect to the NMX Network
+                </button>
 
-            <div id="sessionContainer" class="hidden">
-                <button id="btnDisconnect" class="capsule-btn disconnect-btn" onclick="clearSession()">
-                    Disconnect
+                <div id="sessionContainer" class="hidden">
+                    <button id="btnDisconnect" class="capsule-btn disconnect-btn" onclick="clearSession()">
+                        Disconnect
+                    </button>
+                </div>
+            </div>
+
+            <div id="step2" class="hidden">
+                <div class="port-section">
+                    <span class="port-label">Endpoint Port:</span>
+                    <div class="port-grid">
+                        <label><input type="radio" name="wgPort" value="80" class="port-radio"><span class="port-btn">80</span></label>
+                        <label><input type="radio" name="wgPort" value="88" class="port-radio"><span class="port-btn">88</span></label>
+                        <label><input type="radio" name="wgPort" value="123" class="port-radio"><span class="port-btn">123</span></label>
+                        <label><input type="radio" name="wgPort" value="443" class="port-radio"><span class="port-btn">443</span></label>
+                        <label><input type="radio" name="wgPort" value="500" class="port-radio"><span class="port-btn">500</span></label>
+                        <label><input type="radio" name="wgPort" value="1194" class="port-radio"><span class="port-btn">1194</span></label>
+                        <label><input type="radio" name="wgPort" value="1224" class="port-radio"><span class="port-btn">1224</span></label>
+                        <label><input type="radio" name="wgPort" value="4500" class="port-radio"><span class="port-btn">4500</span></label>
+                        <label><input type="radio" name="wgPort" value="4569" class="port-radio"><span class="port-btn">4569</span></label>
+                        <label><input type="radio" name="wgPort" value="5060" class="port-radio"><span class="port-btn">5060</span></label>
+                        <label><input type="radio" name="wgPort" value="51820" class="port-radio" checked><span class="port-btn">51820</span></label>
+                    </div>
+                </div>
+
+                <button id="btnGenerate" class="capsule-btn primary-btn" onclick="generateConfig()">
+                    Generate Servers
+                </button>
+            </div>
+
+            <div id="step3" class="hidden">
+                <textarea id="wgConfigText" rows="12" class="config-output" readonly></textarea>
+                <button id="btnDwnlAll" class="capsule-btn primary-btn" onclick="downloadAllZip()">
+                    Download NMX Network.zip
                 </button>
             </div>
         </div>
 
-        <div id="step2" class="hidden">
-            <button id="btnGenerate" class="capsule-btn primary-btn" onclick="generateConfig()">
-                Generate Servers
+        <div class="footer-actions">
+            <button id="telegramButton" class="capsule-btn telegram-btn">
+                Join Telegram Community
             </button>
         </div>
-
-        <div id="step3" class="hidden">
-            <textarea id="wgConfigText" rows="12" class="config-output" readonly></textarea>
-            <button id="btnDwnlAll" class="capsule-btn primary-btn" onclick="downloadAllZip()">
-                Download NMX Network.zip
-            </button>
-        </div>
-    </div>
-
-    <div class="footer-actions">
-        <button id="telegramButton" class="capsule-btn telegram-btn">
-            Join Telegram Community
-        </button>
     </div>
 </body>
 </html>
