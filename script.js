@@ -1,5 +1,6 @@
 let currentSession = null;
 let serversList = [];
+let alertTimeout = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     const logoEl = document.getElementById('logo');
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('input[name="wgPort"]').forEach(radio => {
         radio.addEventListener('change', () => {
-            if (!document.getElementById('step3').classList.contains('hidden')) {
+            if (document.getElementById('step3').classList.contains('is-open')) {
                 refreshConfigPreview();
             }
         });
@@ -42,14 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function setConnectedUI(isConnected) {
-    const btnConnect = document.getElementById('btnConnect');
+    const connectWrap = document.getElementById('connectWrap');
     const sessionContainer = document.getElementById('sessionContainer');
 
-    if (btnConnect) {
-        btnConnect.classList.toggle('hidden', isConnected);
+    if (connectWrap) {
+        connectWrap.classList.toggle('is-open', !isConnected);
     }
     if (sessionContainer) {
-        sessionContainer.classList.toggle('hidden', !isConnected);
+        sessionContainer.classList.toggle('is-open', isConnected);
     }
 }
 
@@ -83,11 +84,17 @@ function checkCachedSession() {
 function showAlert(msg, isError = false) {
     const box = document.getElementById('alertBox');
     if (!box) return;
+
+    if (alertTimeout) {
+        clearTimeout(alertTimeout);
+    }
+
     box.textContent = msg;
-    box.className = `alert-box ${isError ? 'alert-error' : 'alert-success'}`;
-    setTimeout(() => {
-        box.classList.add('hidden');
-    }, 5000);
+    box.className = `alert-box alert-show ${isError ? 'alert-error' : 'alert-success'}`;
+
+    alertTimeout = setTimeout(() => {
+        box.classList.remove('alert-show');
+    }, 4000);
 }
 
 async function apiRequest(endpoint, body = null) {
@@ -122,7 +129,7 @@ async function apiRequest(endpoint, body = null) {
 async function fetchAndRenderServers(session) {
     const serversData = await apiRequest('/api/proton/servers', { session: session });
     serversList = Array.isArray(serversData.servers) ? serversData.servers : [];
-    document.getElementById('step2').classList.remove('hidden');
+    document.getElementById('step2').classList.add('is-open');
 }
 
 async function connectProxy() {
@@ -229,7 +236,7 @@ async function generateConfig() {
         const jsonOutput = buildAllConfigsJson(wgPrivKeyBase64);
 
         document.getElementById('wgConfigText').value = jsonOutput;
-        document.getElementById('step3').classList.remove('hidden');
+        document.getElementById('step3').classList.add('is-open');
 
         showAlert('Servers loaded');
     } catch (error) {
@@ -289,7 +296,15 @@ function clearSession() {
 
     setConnectedUI(false);
 
-    document.getElementById('step2').classList.add('hidden');
-    document.getElementById('step3').classList.add('hidden');
-    document.getElementById('wgConfigText').value = '';
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+
+    step2.classList.remove('is-open');
+    step3.classList.remove('is-open');
+
+    setTimeout(() => {
+        if (!step3.classList.contains('is-open')) {
+            document.getElementById('wgConfigText').value = '';
+        }
+    }, 400);
 }
