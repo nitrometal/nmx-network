@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #000000;
+    color: #f3f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+#maindiv {
+    width: 100%;
+    max-width: 540px;
+    background-color: #070807;
+    border: 1px solid rgba(110, 121, 115, 0.35);
+    border-radius: 24px;
+    padding: 28px 20px;
+    box-shadow: 0 0 40px rgba(110, 121, 115, 0.08);
+}
+
+#logo {
+    display: block;
+    max-width: 160px;
+    margin: 0 auto 24px auto;
+}
+
+.capsule-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    border-radius: 9999px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+.primary-btn {
+    background-color: #6E7973;
+    color: #ffffff;
+    border: 1px solid #84908a;
+    box-shadow: 0 4px 20px rgba(110, 121, 115, 0.25);
+}
+
+.primary-btn:hover {
+    background-color: #7d8983;
+    box-shadow: 0 6px 24px rgba(110, 121, 115, 0.35);
+    transform: translateY(-1px);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.disconnect-btn {
+    background-color: #0e100f;
+    color: #e5e7eb;
+    border: 1px solid rgba(110, 121, 115, 0.45);
+    margin-bottom: 16px;
+}
+
+.disconnect-btn:hover {
+    background-color: rgba(239, 68, 68, 0.14);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+.footer-actions {
+    width: 100%;
+    max-width: 540px;
+    margin-top: 20px;
+}
+
+.telegram-btn {
+    background-color: #070807;
+    color: #e5e7eb;
+    border: 1px solid #6E7973;
+}
+
+.telegram-btn:hover {
+    background-color: #6E7973;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+#step3 {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(110, 121, 115, 0.25);
+}
+
+.config-output {
+    width: 100%;
+    height: 260px;
+    background-color: #000000;
+    color: #d1d5db;
+    border: 1px solid rgba(110, 121, 115, 0.45);
+    border-radius: 16px;
+    padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+.config-output:focus {
+    border-color: #6E7973;
+}
+
+.alert-box {
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.alert-success {
+    background-color: rgba(110, 121, 115, 0.2);
+    border: 1px solid #6E7973;
+    color: #e5e7eb;
+}
+
+.alert-error {
+    background-color: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    #maindiv {
+        padding: 22px 16px;
+        border-radius: 20px;
+    }
+}
